@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdCut dashboard</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="mk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43f0c0"/><stop offset="1" stop-color="#4b8bff"/></linearGradient>
+      <clipPath id="mk-lo"><polygon points="-2,20 44,66 -2,66"/></clipPath>
+      <clipPath id="mk-hi"><polygon points="-2,20 44,66 66,66 66,-2 -2,-2"/></clipPath>
+      <symbol id="mark" viewBox="-2 -5 69 69">
+        <g clip-path="url(#mk-lo)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/><rect width="64" height="64" rx="19" fill="#000" opacity=".16"/></g>
+        <g transform="translate(3.5,-3.5)"><g clip-path="url(#mk-hi)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/></g></g>
+      </symbol>
+    </defs>
+  </svg>
+  <aside>
+    <div class="brand"><svg class="mark" width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><span>AdCut</span></div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#lists">Filter lists</a>
+      <a href="#sites">Sites</a>
+      <a href="#filters">My filters</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="ver muted" id="ver"></div>
+  </aside>
+
+  <main>
+    <section id="overview">
+      <h1>Overview</h1>
+      <div class="cards">
+        <div class="card stat"><b id="st-requests">–</b><span>pop-ups closed</span></div>
+        <div class="card stat"><b id="st-traps">–</b><span>hidden ad links disarmed</span></div>
+        <div class="card stat"><b id="st-redirects">–</b><span>ad redirects undone</span></div>
+      </div>
+      <p class="muted small" id="st-since"></p>
+
+      <div class="card">
+        <div class="row">
+          <div class="grow">
+            <h3>Filter lists</h3>
+            <p class="muted" id="lists-status">Loading…</p>
+          </div>
+          <button class="primary" id="update-now">Update now</button>
+        </div>
+      </div>
+
+      <div class="card settings">
+        <h3>Settings</h3>
+        <div class="row">
+          <div class="grow">
+            <div>Mode for all sites</div>
+            <div class="muted small">Advanced everywhere is the strictest choice. Sites you set yourself keep their own mode.</div>
+          </div>
+          <div class="seg" id="default-mode">
+            <button data-mode="standard">Standard</button>
+            <button data-mode="advanced">Advanced</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div>Show a notice when a pop-up or redirect is blocked</div>
+            <div class="muted small">In Advanced mode. The notice lets you open it anyway.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="opt-toasts"><span></span></label>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <div>Keep filter lists up to date automatically</div>
+            <div class="muted small">Checks the public lists every few hours. Only the lists themselves are downloaded.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="opt-update"><span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="lists" hidden>
+      <h1>Filter lists</h1>
+      <p class="muted">AdCut uses the same public lists as uBlock Origin. They are bundled with the extension and refreshed in the background.</p>
+      <div id="list-groups"></div>
+      <p class="muted small" id="rule-room"></p>
+    </section>
+
+    <section id="sites" hidden>
+      <h1>Sites</h1>
+      <div class="card">
+        <h3>Site modes</h3>
+        <p class="muted small">Sites where you picked a mode yourself. Others use the mode for all sites.</p>
+        <form class="row add" id="add-site">
+          <input id="add-site-name" placeholder="example.com" spellcheck="false" autocomplete="off">
+          <select id="add-site-mode">
+            <option value="advanced">Advanced</option>
+            <option value="standard">Standard</option>
+            <option value="off">Off</option>
+          </select>
+          <button class="primary">Add</button>
+        </form>
+        <div id="site-list" class="table"></div>
+      </div>
+      <div class="card">
+        <h3>Allowed pop-ups</h3>
+        <p class="muted small">Destinations you allowed with “Always allow”. Pop-ups and redirects from that site to these addresses are never blocked.</p>
+        <div id="allow-list" class="table"></div>
+      </div>
+    </section>
+
+    <section id="filters" hidden>
+      <h1>My filters</h1>
+      <p class="muted">One filter per line, in Adblock Plus / uBlock syntax. Network filters (<code>||ads.example.com^</code>) and element hiding filters (<code>example.com##.banner</code>) are supported. The element picker adds its filters here.</p>
+      <textarea id="user-filters" spellcheck="false"></textarea>
+      <div class="row">
+        <span class="muted grow" id="filters-result"></span>
+        <button class="primary" id="save-filters">Save</button>
+      </div>
+    </section>
+
+    <section id="about" hidden>
+      <h1>About</h1>
+      <div class="card">
+        <h3>Privacy</h3>
+        <p>AdCut collects nothing. It has no account, no analytics and no server. Everything it decides happens inside your browser. The only network requests it makes are downloads of the public filter lists below.</p>
+      </div>
+      <div class="card">
+        <h3>Filter lists and credits</h3>
+        <p class="muted small">Filter lists are the work of their maintainers and are used under their licenses.</p>
+        <div id="credits" class="table"></div>
+      </div>
+    </section>
+  </main>
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+html { background: var(--card); }
+body { width: 336px; background: var(--card); }
+header { display: flex; align-items: center; gap: 9px; padding: 14px 16px 12px; }
+header strong { font-size: 15px; font-weight: 650; letter-spacing: -.03em; }
+.grow { flex: 1; }
+main { padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.site {
+  border-radius: var(--radius); padding: 14px;
+  background: linear-gradient(160deg, rgba(67, 240, 192, .10), rgba(75, 139, 255, .06) 60%, rgba(255, 255, 255, .02));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.site-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fav {
+  width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center;
+  background: #262833; color: #fff; font-weight: 700; font-size: 13px; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.site-name { min-width: 0; }
+.host { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+.dot.standard { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+.dot.off { background: var(--faint); box-shadow: none; }
+.big { margin-top: 16px; }
+.big b {
+  display: block; font-size: 38px; font-weight: 700; letter-spacing: -.05em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, #fff, #b9c6ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.big span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 6px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { background: var(--raise); border-radius: 11px; padding: 9px 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+.stats b { display: block; font: 600 14px/1.3 "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; color: var(--text); }
+.stats span { color: var(--muted); font-size: 10.5px; }
+
+.tip {
+  display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 10px 10px 12px; font-size: 12px;
+  background: var(--warn-soft); color: #ffe2b3; box-shadow: inset 0 0 0 1px rgba(255, 197, 107, .18);
+}
+.tip span { flex: 1; }
+.tip button { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+
+.mode { margin-top: 4px; }
+.label { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 4px 7px; }
+.desc { margin: 8px 4px 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; min-height: 34px; }
+.reload { width: 100%; margin-top: 10px; }
+
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px 12px 8px; }
+.empty p { margin: 8px 0 0; font-weight: 600; }
+.empty .muted { font-size: 12px; }
+
+footer { display: flex; align-items: center; gap: 6px; padding: 12px 16px 12px; margin-top: 14px; border-top: 1px solid var(--line); }
+footer a { color: var(--sub); font-weight: 500; font-size: 12.5px; }
+footer a:hover { color: #fff; text-decoration: none; }
+button.icon { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; color: var(--muted); }
+button.icon:hover { color: var(--text); }
+
+body.paused .site, body.paused .stats, body.paused .tip, body.paused .mode { opacity: .45; pointer-events: none; }

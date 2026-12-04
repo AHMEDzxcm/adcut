@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page blocked</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    body { background: radial-gradient(800px 400px at 50% 0%, rgba(67, 240, 192, .08), transparent 70%), var(--bg); }
+    .box { max-width: 520px; background: var(--card); border-radius: 20px; padding: 30px; box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -20px rgba(0, 0, 0, .8); }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; margin: 18px 0 8px; }
+    .url { font: 12px "JetBrains Mono", "Cascadia Mono", Consolas, monospace; color: var(--sub); background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); padding: 9px 11px; border-radius: 10px; word-break: break-all; margin: 16px 0 20px; }
+    .row { display: flex; gap: 10px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="mk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43f0c0"/><stop offset="1" stop-color="#4b8bff"/></linearGradient>
+      <clipPath id="mk-lo"><polygon points="-2,20 44,66 -2,66"/></clipPath>
+      <clipPath id="mk-hi"><polygon points="-2,20 44,66 66,66 66,-2 -2,-2"/></clipPath>
+      <symbol id="mark" viewBox="-2 -5 69 69">
+        <g clip-path="url(#mk-lo)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/><rect width="64" height="64" rx="19" fill="#000" opacity=".16"/></g>
+        <g transform="translate(3.5,-3.5)"><g clip-path="url(#mk-hi)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/></g></g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="box">
+    <svg class="mark" width="44" height="44" aria-hidden="true"><use href="#mark"/></svg>
+    <h1>AdCut blocked this page</h1>
+    <p class="muted">It is on a public filter list of ad, scam or malware pages. These are often reached through pop-ups or fake download buttons.</p>
+    <div class="url" id="url" hidden></div>
+    <div class="row">
+      <button id="proceed" hidden>Open it anyway</button>
+      <button class="primary" id="back">Go back</button>
+    </div>
+  </div>
+  <script src="blocked.js" type="module"></script>
+</body>
+</html>

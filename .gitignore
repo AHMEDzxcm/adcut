@@ -1,0 +1,8 @@
+dist/
+build/.cache/
+*.zip
+node_modules/
+
+# design mockups (not part of the project)
+docs/style-options.*
+docs/store/promo.html

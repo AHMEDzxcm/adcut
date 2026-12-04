@@ -1,0 +1,17 @@
+{
+  "name": "adcut",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "Manifest V3 ad and pop-up blocker for Chrome",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:offline": "node build/build.mjs --offline",
+    "test": "node test/unit.mjs",
+    "e2e": "node test/e2e.mjs",
+    "screenshots": "node test/screenshots.mjs",
+    "release": "node build/build.mjs --zip && node test/unit.mjs && node test/e2e.mjs --no-network"
+  },
+  "engines": { "node": ">=20" }
+}

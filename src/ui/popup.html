@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdCut</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="mk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43f0c0"/><stop offset="1" stop-color="#4b8bff"/></linearGradient>
+      <clipPath id="mk-lo"><polygon points="-2,20 44,66 -2,66"/></clipPath>
+      <clipPath id="mk-hi"><polygon points="-2,20 44,66 66,66 66,-2 -2,-2"/></clipPath>
+      <symbol id="mark" viewBox="-2 -5 69 69">
+        <g clip-path="url(#mk-lo)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/><rect width="64" height="64" rx="19" fill="#000" opacity=".16"/></g>
+        <g transform="translate(3.5,-3.5)"><g clip-path="url(#mk-hi)"><rect width="64" height="64" rx="19" fill="url(#mk-g)"/></g></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <svg class="mark" width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>
+    <strong>AdCut</strong>
+    <span class="grow"></span>
+    <label class="switch" title="Turn AdCut on or off everywhere">
+      <input type="checkbox" id="power" aria-label="AdCut on everywhere"><span></span>
+    </label>
+  </header>
+
+  <main id="main" hidden>
+    <section class="site">
+      <div class="site-top">
+        <span class="fav" id="fav"></span>
+        <div class="site-name">
+          <div class="host" id="host"></div>
+          <div class="status"><span class="dot" id="dot"></span><span id="status"></span></div>
+        </div>
+      </div>
+      <div class="big"><b id="s-blocked">0</b><span>ads and trackers cut on this page</span></div>
+    </section>
+
+    <section class="stats">
+      <div><b id="s-popups">0</b><span>Pop-up tabs</span></div>
+      <div><b id="s-traps">0</b><span>Hidden links</span></div>
+      <div><b id="s-redirects">0</b><span>Redirects</span></div>
+    </section>
+
+    <section class="tip" id="tip" hidden>
+      <span id="tip-text"></span>
+      <button class="primary" id="tip-go">Use Advanced</button>
+    </section>
+
+    <section class="mode">
+      <div class="label">Protection</div>
+      <div class="seg" role="group" aria-label="Blocking on this site">
+        <button data-mode="off">Off</button>
+        <button data-mode="standard">Standard</button>
+        <button data-mode="advanced">Advanced</button>
+      </div>
+      <p class="desc" id="desc"></p>
+      <button class="primary reload" id="reload" hidden>Reload page to apply</button>
+    </section>
+  </main>
+
+  <main id="unsupported" hidden>
+    <div class="empty">
+      <svg class="mark" width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
+      <p>AdCut doesn't run on this page.</p>
+      <span class="muted">Browser pages and the Web Store are off limits to every extension.</span>
+    </div>
+  </main>
+
+  <footer>
+    <a href="#" id="dash">Open dashboard <span aria-hidden="true">→</span></a>
+    <span class="grow"></span>
+    <button class="icon" id="picker" title="Hide an element on this page" aria-label="Hide an element on this page">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6.5 16 2.3-6.9L19.7 11z"/></svg>
+    </button>
+  </footer>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

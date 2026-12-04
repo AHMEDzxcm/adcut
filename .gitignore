@@ -6,3 +6,6 @@ node_modules/
 # design mockups (not part of the project)
 docs/style-options.*
 docs/store/promo.html
+docs/store/upload/
+docs/store/shot-popup.html
+docs/store/submit-helper.html

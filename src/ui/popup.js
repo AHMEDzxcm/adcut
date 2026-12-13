@@ -20,6 +20,7 @@ function render() {
     $('unsupported').hidden = false;
     $('main').hidden = true;
     $('picker').hidden = true;
+    $('zapper').hidden = true;
     return;
   }
   $('main').hidden = false;
@@ -94,10 +95,12 @@ $('power').addEventListener('change', async e => {
   await load();
   $('reload').hidden = false;
 });
-$('picker').addEventListener('click', async () => {
-  await send({ type: 'start-picker', tabId: tab.id });
-  window.close();
-});
+for (const [id, mode] of [['picker', 'pick'], ['zapper', 'zap']]) {
+  $(id).addEventListener('click', async () => {
+    await send({ type: 'start-picker', tabId: tab.id, mode });
+    window.close();
+  });
+}
 $('dash').addEventListener('click', e => { e.preventDefault(); chrome.runtime.openOptionsPage(); window.close(); });
 
 load();

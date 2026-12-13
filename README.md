@@ -35,7 +35,11 @@ an **Advanced mode** that stops pop-up ads no list knows about yet.
   got caught is one click away.
 
 **Also**
-- Element picker ("Hide an element") for anything the lists miss.
+- **Element picker**, like uBlock Origin's: click anything on a page (or right-click → "Block element…"),
+  then make the filter broader or more precise with a slider, pick a bigger container, choose
+  between hiding the element or blocking the request it loaded, preview it, and save it for this
+  site or all sites.
+- **Element zapper**: click elements to remove them until the page reloads. Nothing is saved.
 - My filters: your own network and hiding filters in standard syntax.
 - Per-site Off switch and a global pause.
 

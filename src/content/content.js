@@ -56,6 +56,10 @@
   for (const t of ['click', 'auxclick', 'mousedown', 'contextmenu']) {
     window.addEventListener(t, onUser, true);
   }
+  // Remember what was right-clicked, so "Block element…" in the menu starts from it.
+  window.addEventListener('contextmenu', e => {
+    if (e.isTrusted && e.target instanceof Element) globalThis.__adcutContextTarget = { el: e.target, t: Date.now() };
+  }, true);
 
   // Reports from the MAIN-world guard (see guard-main.js). Treated as hints only:
   // the service worker never trusts them to *allow* anything.

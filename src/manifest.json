@@ -26,7 +26,8 @@
     "storage",
     "unlimitedStorage",
     "webNavigation",
-    "alarms"
+    "alarms",
+    "contextMenus"
   ],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [

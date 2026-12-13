@@ -71,6 +71,7 @@ Other policies:
 - **storage / unlimitedStorage**: Stores the user's settings and the refreshed filter lists, which take several megabytes.
 - **webNavigation**: Detects new tabs that a page opens by itself (pop-up ads) and redirects caused by click-jacking, so they can be closed or undone.
 - **alarms**: Refreshes the public filter lists every few hours.
+- **contextMenus**: Adds "Block element…" and "Zap element" to the right-click menu, so the user can pick the exact element they right-clicked.
 - **Host permission `<all_urls>`**: Ads and pop-ups appear on any website, so blocking and hiding must work on every site. Also used to download the filter lists from their public hosts.
 
 ## 5. Store description (draft)

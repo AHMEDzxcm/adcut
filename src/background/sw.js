@@ -16,6 +16,7 @@ async function setup(reason) {
   await R.syncDynamicRules().catch(e => console.warn('dynamic rules', e));
   await R.syncContentScripts().catch(e => console.warn('content scripts', e));
   await ensureAlarm();
+  setupMenus();
   await refreshAllIcons();
 }
 
@@ -25,7 +26,7 @@ async function ensureAlarm() {
 }
 
 chrome.runtime.onInstalled.addListener(d => { setup(d.reason).catch(console.error); });
-chrome.runtime.onStartup.addListener(() => { ensureAlarm(); refreshAllIcons(); });
+chrome.runtime.onStartup.addListener(() => { ensureAlarm(); setupMenus(); refreshAllIcons(); });
 chrome.alarms.onAlarm.addListener(async a => {
   if (a.name !== UPDATE_ALARM) return;
   const s = await S.getSettings();
@@ -111,20 +112,55 @@ async function csTokens(msg, sender) {
   if (sels.length) insertCss(sender, S.cssFor(sels));
 }
 
+// A filter made with the element picker. Only two shapes are accepted: an element hiding filter
+// (optionally limited to the current site) or a plain network filter (optionally limited to the
+// current site with $domain=). Anything else is refused.
 async function pickerAdd(msg, sender) {
   const host = hostOf(sender.url || '');
-  const sel = String(msg.selector || '').trim();
-  if (!host || !sel || sel.length > 1000 || /[{}\n]/.test(sel)) return false;
-  const line = `${host}##${sel}`;
+  const line = String(msg.filter || '').trim();
+  if (!host || !line || line.length > 1000 || /[\n\r]/.test(line)) return false;
+  const site = host.replace(/^www\./, '');
+  let css = null, net = false;
+  const cos = /^([a-z0-9.-]*)##(.+)$/i.exec(line);
+  if (cos) {
+    if (cos[1] && cos[1] !== site && cos[1] !== host) return false;
+    if (/[{}]/.test(cos[2])) return false;
+    css = cos[2];
+  } else if (/^\|\|[^\s$|]+(?:\$domain=[a-z0-9.-]+)?$/i.test(line)) {
+    const d = /\$domain=(.+)$/.exec(line);
+    if (d && d[1] !== site && d[1] !== host) return false;
+    net = true;
+  } else return false;
   const s = await S.getSettings();
-  const lines = s.userFilters.split('\n');
-  if (!lines.includes(line)) {
+  if (!s.userFilters.split('\n').includes(line)) {
     await S.saveSettings({ userFilters: (s.userFilters.trim() ? s.userFilters.trimEnd() + '\n' : '') + line + '\n' });
     S.invalidateEngine();
+    if (net) await R.syncDynamicRules();
   }
-  insertCss(sender, S.cssFor([sel]));
+  if (css) insertCss(sender, S.cssFor([css]));
   return true;
 }
+
+async function startPicker(tabId, frameId, mode, useContext) {
+  const target = { tabId, frameIds: [frameId || 0] };
+  await chrome.scripting.executeScript({
+    target, func: (m, c) => { globalThis.__adcutPickMode = m; globalThis.__adcutUseContext = c; }, args: [mode, !!useContext],
+  });
+  await chrome.scripting.executeScript({ target, files: ['content/picker.js'] });
+}
+
+// Right-click menu, like uBlock Origin's "Block element...".
+function setupMenus() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: 'adcut-pick', title: 'Block element…', contexts: ['all'], documentUrlPatterns: ['http://*/*', 'https://*/*'] });
+    chrome.contextMenus.create({ id: 'adcut-zap', title: 'Zap element (until reload)', contexts: ['all'], documentUrlPatterns: ['http://*/*', 'https://*/*'] });
+  });
+}
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (!tab || tab.id === undefined) return;
+  if (info.menuItemId === 'adcut-pick') startPicker(tab.id, info.frameId, 'pick', true).catch(() => {});
+  else if (info.menuItemId === 'adcut-zap') startPicker(tab.id, info.frameId, 'zap', false).catch(() => {});
+});
 
 // ------------------------------------------------------------ UI requests
 
@@ -221,7 +257,7 @@ async function handle(msg, sender) {
       await refreshAllIcons();
       return true;
     case 'start-picker':
-      await chrome.scripting.executeScript({ target: { tabId: msg.tabId, frameIds: [0] }, files: ['content/picker.js'] });
+      await startPicker(msg.tabId, 0, msg.mode === 'zap' ? 'zap' : 'pick', false);
       return true;
     case 'dash-state': return dashState();
     case 'set-list': {
